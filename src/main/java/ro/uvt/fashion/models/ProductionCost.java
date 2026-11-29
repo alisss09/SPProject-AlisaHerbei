@@ -2,6 +2,7 @@ package ro.uvt.fashion.models;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import jakarta.persistence.Entity;
+import ro.uvt.fashion.visitors.Visitor;
 
 @Entity
 @JsonTypeName("cost")
@@ -23,5 +24,10 @@ public class ProductionCost extends GarmentDetail {
     @Override
     public void render() {
         System.out.println("      Cost: " + amount + " $");
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

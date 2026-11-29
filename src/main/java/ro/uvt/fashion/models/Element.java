@@ -1,6 +1,7 @@
 package ro.uvt.fashion.models;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import ro.uvt.fashion.visitors.Visitor;
 
 /**
  * Common interface for every node in the collection tree (Composite pattern).
@@ -16,4 +17,6 @@ public interface Element {
     void remove(Element e);
 
     Element get(int index);
+
+    void accept(Visitor visitor);
 }

@@ -3,6 +3,7 @@ package ro.uvt.fashion.models;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import ro.uvt.fashion.visitors.Visitor;
 
 /**
  * Root of the tree. A collection contains only looks.
@@ -44,5 +45,11 @@ public class FashionCollection extends CompositeElement {
         for (Element e : getChildren()) {
             e.render();
         }
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+        acceptChildren(visitor);
     }
 }

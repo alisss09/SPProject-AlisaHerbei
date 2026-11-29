@@ -13,11 +13,13 @@ import ro.uvt.fashion.commands.AddLookCommand;
 import ro.uvt.fashion.commands.CommandContext;
 import ro.uvt.fashion.commands.CreateCollectionCommand;
 import ro.uvt.fashion.commands.GetAllCollectionsCommand;
+import ro.uvt.fashion.commands.GetCollectionSummaryCommand;
 import ro.uvt.fashion.commands.GetCollectionByIdCommand;
 import ro.uvt.fashion.models.FashionCollection;
 import ro.uvt.fashion.models.Look;
 import ro.uvt.fashion.requests.NewCollectionRequest;
 import ro.uvt.fashion.requests.NewLookRequest;
+import ro.uvt.fashion.visitors.Summary;
 
 import java.net.URI;
 import java.util.List;
@@ -42,6 +44,12 @@ public class CollectionsController {
     @Transactional(readOnly = true)
     public FashionCollection getCollection(@PathVariable Integer collectionId) {
         return new GetCollectionByIdCommand(context, collectionId).execute();
+    }
+
+    @GetMapping("/{collectionId}/summary")
+    @Transactional(readOnly = true)
+    public Summary getCollectionSummary(@PathVariable Integer collectionId) {
+        return new GetCollectionSummaryCommand(context, collectionId).execute();
     }
 
     @PostMapping

@@ -3,6 +3,7 @@ package ro.uvt.fashion.models;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Transient;
+import ro.uvt.fashion.visitors.Visitor;
 
 /**
  * Proxy pattern: keeps only the url of the sketch and creates the real
@@ -38,5 +39,10 @@ public class SketchImageProxy extends GarmentDetail {
     @Override
     public void render() {
         loadImage().render();
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

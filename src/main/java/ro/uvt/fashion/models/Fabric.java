@@ -2,6 +2,7 @@ package ro.uvt.fashion.models;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import jakarta.persistence.Entity;
+import ro.uvt.fashion.visitors.Visitor;
 
 @Entity
 @JsonTypeName("fabric")
@@ -29,5 +30,10 @@ public class Fabric extends GarmentDetail {
     @Override
     public void render() {
         System.out.println("      Fabric: " + material + ", " + meters + " m");
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }
