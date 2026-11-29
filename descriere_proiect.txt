@@ -65,6 +65,15 @@ Raspuns: 201 Created + elementul creat (JSON), 400 pentru date gresite, 404 daca
 - GET /collections/{id}                  -> o colectie cu tot arborele ei (look-uri, articole, detalii)
 Raspuns: 200 OK + JSON (fiecare element are campul "type"), 404 daca colectia nu exista.
 
+<summary>
+- GET /collections/{id}/summary          -> rezumatul colectiei + cate un rezumat pentru fiecare look
+- GET /looks/{id}/summary                -> rezumatul unui singur look
+Rezumatul contine: numar de look-uri si articole, total material (metri), material pe tipuri
+(ce trebuie cumparat), cost total ($), timp total de productie (ore), numar de notite si schite.
+Se calculeaza cu SummaryVisitor, care trece prin tot arborele (Visitor). Schitele sunt doar
+numarate, imaginea reala nu se incarca (Proxy).
+
 7. Interfata web
 - http://localhost:8080 : lista de colectii, formular pentru colectie noua,
-  arborele colectiei selectate si butoane "+ Look", "+ Garment", "+ Detail"
+  arborele colectiei selectate si butoane "+ Look", "+ Garment", "+ Detail",
+  iar sub arbore rezumatul colectiei (totaluri, material de cumparat, tabel pe look-uri)
