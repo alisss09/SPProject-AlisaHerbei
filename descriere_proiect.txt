@@ -1,0 +1,51 @@
+Proiect individual - Sabloane de Proiectare
+Tema: Fashion Collection Designer
+
+1. Descriere
+Aplicatia ajuta un designer de moda sa isi planifice o colectie de haine.
+O colectie are mai multe look-uri (tinute prezentate pe podium), iar fiecare
+look are mai multe articole vestimentare (garments). Pentru fiecare articol
+se pot adauga detalii precum schita, materialul folosit, costul si timpul
+de productie. La final aplicatia poate face un rezumat al colectiei
+(cat material trebuie cumparat, cat costa tot si cat dureaza productia).
+
+2. Structura arborescenta
+Collection -> Look -> Garment -> [Design Note, Sketch Image, Fabric (meters),
+                                  Production Cost ($), Sewing Time (hours)]
+
+Exemplu:
+Spring/Summer 2027
+  |- Look 1 "Morning in Paris"
+  |    |- Rochie midi din in
+  |    |     - Design Note: croiala lejera, nasturi din lemn
+  |    |     - Sketch Image: rochie_midi.png
+  |    |     - Fabric: 2.5 m
+  |    |     - Production Cost: 45 $
+  |    |     - Sewing Time: 6 h
+  |    |- Palarie de paie
+  |- Look 2 "Sunset Walk"
+       |- ...
+
+3. Functionalitati
+- <add>     : adaugare colectie, look, articol vestimentar si detaliile lui
+- <view>    : vizualizarea colectiei sub forma de arbore
+- <summary> : rezumat pentru o colectie sau un look:
+              - total material necesar (metri)
+              - cost total de productie ($)
+              - timp total de productie (ore)
+              - numar de look-uri / articole
+
+4. Tehnologii
+- Backend: Java 21 + Spring Boot 3 (RESTful API), build cu Gradle
+- Baza de date: H2 (fisier local) cu Spring Data JPA
+- Interfata web: HTML + CSS + JavaScript simplu (resources/public/index.html)
+- Versionare: Git + GitHub, cu cate un branch pentru fiecare functionalitate
+  (feature/model, feature/add, feature/view, feature/summary), apoi merge in main
+
+5. Sabloane de proiectare folosite
+- Composite : arborele Collection -> Look -> Garment -> detalii
+- Proxy     : SketchImageProxy (schita se incarca doar cand e afisata)
+- Visitor   : calcularea rezumatului (summary) pe arbore
+- Command   : operatiile din controllere (CreateCollectionCommand, AddLookCommand...)
+- Adapter   : CrudRepository propriu peste repository-urile JPA
+- Observer  : (optional) actualizare live a paginii prin SSE
