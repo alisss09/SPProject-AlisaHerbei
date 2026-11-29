@@ -4,6 +4,7 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderColumn;
+import ro.uvt.fashion.visitors.Visitor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,6 +60,15 @@ public abstract class CompositeElement extends BaseElement {
     @Override
     public Element get(int index) {
         return children.get(index);
+    }
+
+    /**
+     * Sends the visitor to all the children (used by accept() in the subclasses).
+     */
+    protected void acceptChildren(Visitor visitor) {
+        for (Element e : children) {
+            e.accept(visitor);
+        }
     }
 
     @Override

@@ -2,6 +2,7 @@ package ro.uvt.fashion.models;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import jakarta.persistence.Entity;
+import ro.uvt.fashion.visitors.Visitor;
 
 @Entity
 @JsonTypeName("time")
@@ -23,5 +24,10 @@ public class SewingTime extends GarmentDetail {
     @Override
     public void render() {
         System.out.println("      Sewing time: " + hours + " h");
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }
