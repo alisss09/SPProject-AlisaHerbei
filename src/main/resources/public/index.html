@@ -2,10 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Fashion Collection Designer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Fashion Collection Designer</h1>
-<p>Coming soon...</p>
+
+<header>
+    <h1>Fashion Collection Designer</h1>
+    <p class="subtitle">Collection &rarr; Look &rarr; Garment &rarr; Details</p>
+</header>
+
+<main class="layout">
+    <aside>
+        <h2>Collections</h2>
+        <ul id="collection-list"></ul>
+
+        <h3>New collection</h3>
+        <form id="new-collection-form" class="stack">
+            <input name="name" placeholder="Name" required>
+            <input name="season" placeholder="Season">
+            <input name="designer" placeholder="Designer">
+            <button type="submit">Create collection</button>
+            <p class="error"></p>
+        </form>
+    </aside>
+
+    <section id="tree">
+        <p class="muted">Select a collection on the left, or create a new one.</p>
+    </section>
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
