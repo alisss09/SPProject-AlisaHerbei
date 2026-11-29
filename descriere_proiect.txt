@@ -48,4 +48,14 @@ Spring/Summer 2027
 - Visitor   : calcularea rezumatului (summary) pe arbore
 - Command   : operatiile din controllere (CreateCollectionCommand, AddLookCommand...)
 - Adapter   : CrudRepository propriu peste repository-urile JPA
+- Factory   : GarmentDetailFactory creeaza detaliul potrivit dupa campul "type"
+- Template Method : AddChildCommand (pasii comuni pentru adaugarea unui copil in arbore)
 - Observer  : (optional) actualizare live a paginii prin SSE
+
+6. Endpoint-uri REST
+<add>
+- POST /collections                      -> creeaza o colectie
+- POST /collections/{id}/looks           -> adauga un look intr-o colectie
+- POST /looks/{id}/garments              -> adauga un articol intr-un look
+- POST /garments/{id}/details            -> adauga un detaliu (note, sketch, fabric, cost, time)
+Raspuns: 201 Created + elementul creat (JSON), 400 pentru date gresite, 404 daca parintele nu exista.
