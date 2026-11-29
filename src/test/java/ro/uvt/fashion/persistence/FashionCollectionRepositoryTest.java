@@ -31,12 +31,12 @@ class FashionCollectionRepositoryTest {
 
     @Test
     void savesAndLoadsWholeTree() {
-        FashionCollection collection = new FashionCollection("Spring/Summer 2027", "SS27", "Alisa Herbei");
-        Look look = new Look("Look 1", "Morning in Rome");
-        Garment dress = new Garment("Linen midi dress", "Dress");
-        dress.add(new Fabric("Linen", 2.5));
-        dress.add(new SketchImageProxy("rochie_midi.png"));
-        look.add(dress);
+        FashionCollection collection = new FashionCollection("Collection A", "Season A", "Designer A");
+        Look look = new Look("Look A", "Theme A");
+        Garment garment = new Garment("Garment A", "Category A");
+        garment.add(new Fabric("Material A", 2.5));
+        garment.add(new SketchImageProxy("sketch-a.png"));
+        look.add(garment);
         collection.add(look);
 
         Integer id = collectionRepository.saveAndFlush(collection).getId();
@@ -44,10 +44,10 @@ class FashionCollectionRepositoryTest {
 
         FashionCollection loaded = collectionRepository.findById(id).orElseThrow();
         Look loadedLook = (Look) loaded.get(0);
-        Garment loadedDress = (Garment) loadedLook.get(0);
+        Garment loadedGarment = (Garment) loadedLook.get(0);
 
-        assertEquals("Morning in Rome", loadedLook.getTheme());
-        assertEquals(2, loadedDress.getChildren().size());
-        assertTrue(elementRepository.findById(loadedDress.getId()).isPresent());
+        assertEquals("Theme A", loadedLook.getTheme());
+        assertEquals(2, loadedGarment.getChildren().size());
+        assertTrue(elementRepository.findById(loadedGarment.getId()).isPresent());
     }
 }

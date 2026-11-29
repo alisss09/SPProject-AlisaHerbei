@@ -11,49 +11,49 @@ class CollectionTreeTest {
 
     @Test
     void buildsValidTree() {
-        FashionCollection collection = new FashionCollection("Spring/Summer 2027", "SS27", "Alisa Herbei");
-        Look look = new Look("Look 1", "Morning in Rome");
-        Garment dress = new Garment("Linen midi dress", "Dress");
-        dress.add(new DesignNote("Relaxed fit, wooden buttons"));
-        dress.add(new Fabric("Linen", 2.5));
-        dress.add(new ProductionCost(45));
-        dress.add(new SewingTime(6));
-        look.add(dress);
+        FashionCollection collection = new FashionCollection("Collection A", "Season A", "Designer A");
+        Look look = new Look("Look A", "Theme A");
+        Garment garment = new Garment("Garment A", "Category A");
+        garment.add(new DesignNote("Note A"));
+        garment.add(new Fabric("Material A", 2.5));
+        garment.add(new ProductionCost(45));
+        garment.add(new SewingTime(6));
+        look.add(garment);
         collection.add(look);
 
         assertEquals(1, collection.getChildren().size());
-        assertEquals(dress, collection.get(0).get(0));
-        assertEquals(4, dress.getChildren().size());
+        assertEquals(garment, collection.get(0).get(0));
+        assertEquals(4, garment.getChildren().size());
     }
 
     @Test
     void collectionAcceptsOnlyLooks() {
-        FashionCollection collection = new FashionCollection("Test", "SS27", "Alisa");
-        assertThrows(IllegalArgumentException.class, () -> collection.add(new Garment("Dress", "Dress")));
+        FashionCollection collection = new FashionCollection("Collection A", "Season A", "Designer A");
+        assertThrows(IllegalArgumentException.class, () -> collection.add(new Garment("Garment A", "Category A")));
     }
 
     @Test
     void lookAcceptsOnlyGarments() {
-        Look look = new Look("Look 1", "Test");
-        assertThrows(IllegalArgumentException.class, () -> look.add(new Fabric("Silk", 1)));
+        Look look = new Look("Look A", "Theme A");
+        assertThrows(IllegalArgumentException.class, () -> look.add(new Fabric("Material B", 1)));
     }
 
     @Test
     void garmentAcceptsOnlyDetails() {
-        Garment garment = new Garment("Dress", "Dress");
-        assertThrows(IllegalArgumentException.class, () -> garment.add(new Look("Look 1", "Test")));
+        Garment garment = new Garment("Garment A", "Category A");
+        assertThrows(IllegalArgumentException.class, () -> garment.add(new Look("Look A", "Theme A")));
     }
 
     @Test
     void detailsAreLeaves() {
-        Fabric fabric = new Fabric("Silk", 1);
+        Fabric fabric = new Fabric("Material B", 1);
         assertThrows(UnsupportedOperationException.class, () -> fabric.add(new ProductionCost(10)));
     }
 
     @Test
     void jsonContainsElementType() throws Exception {
-        Garment garment = new Garment("Dress", "Dress");
-        garment.add(new Fabric("Linen", 2.5));
+        Garment garment = new Garment("Garment A", "Category A");
+        garment.add(new Fabric("Material A", 2.5));
         String json = new ObjectMapper().writeValueAsString(garment);
 
         assertTrue(json.contains("\"type\":\"garment\""));
