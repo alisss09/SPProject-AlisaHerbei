@@ -59,3 +59,12 @@ Spring/Summer 2027
 - POST /looks/{id}/garments              -> adauga un articol intr-un look
 - POST /garments/{id}/details            -> adauga un detaliu (note, sketch, fabric, cost, time)
 Raspuns: 201 Created + elementul creat (JSON), 400 pentru date gresite, 404 daca parintele nu exista.
+
+<view>
+- GET /collections                       -> lista tuturor colectiilor
+- GET /collections/{id}                  -> o colectie cu tot arborele ei (look-uri, articole, detalii)
+Raspuns: 200 OK + JSON (fiecare element are campul "type"), 404 daca colectia nu exista.
+
+7. Interfata web
+- http://localhost:8080 : lista de colectii, formular pentru colectie noua,
+  arborele colectiei selectate si butoane "+ Look", "+ Garment", "+ Detail"
