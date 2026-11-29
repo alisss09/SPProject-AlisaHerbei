@@ -91,14 +91,18 @@ async function showCollection(id) {
     const tree = document.getElementById('tree');
 
     try {
-        const collection = await api.get('/collections/' + id);
+        const [collection, summary] = await Promise.all([
+            api.get('/collections/' + id),
+            api.get('/collections/' + id + '/summary')
+        ]);
         tree.replaceChildren(
             el('h2', {}, collection.name),
             el('p', {class: 'muted'}, [collection.season, collection.designer].filter(Boolean).join(' · ')),
             addButton('+ Look', makeForm(
                 [{name: 'name', label: 'Look name', required: true}, {name: 'theme', label: 'Theme'}],
                 '/collections/' + collection.id + '/looks')),
-            el('ul', {class: 'tree'}, ...collection.children.map(renderNode))
+            el('ul', {class: 'tree'}, ...collection.children.map(renderNode)),
+            renderSummary(summary)
         );
     } catch (e) {
         tree.replaceChildren(el('p', {class: 'error'}, e.message));
@@ -148,6 +152,46 @@ function describeDetail(detail) {
         default:
             return [JSON.stringify(detail)];
     }
+}
+
+// ---------- summary ----------
+
+function renderSummary(summary) {
+    const stat = (value, label) => el('div', {class: 'stat'}, el('strong', {}, String(value)), el('span', {}, label));
+
+    const materials = Object.entries(summary.fabricByMaterial);
+    const fabricTable = materials.length === 0
+        ? el('p', {class: 'muted'}, 'No fabric added yet.')
+        : el('table', {},
+            el('tr', {}, el('th', {}, 'Material'), el('th', {}, 'Meters')),
+            ...materials.map(([material, meters]) => el('tr', {}, el('td', {}, material), el('td', {}, meters + ' m'))));
+
+    const looksTable = summary.perLook.length === 0
+        ? el('p', {class: 'muted'}, 'No looks added yet.')
+        : el('table', {},
+            el('tr', {}, el('th', {}, 'Look'), el('th', {}, 'Garments'), el('th', {}, 'Fabric'),
+                el('th', {}, 'Cost'), el('th', {}, 'Sewing')),
+            ...summary.perLook.map(look => el('tr', {},
+                el('td', {}, look.name),
+                el('td', {}, String(look.garments)),
+                el('td', {}, look.fabricMeters + ' m'),
+                el('td', {}, look.productionCost + ' $'),
+                el('td', {}, look.sewingHours + ' h'))));
+
+    return el('div', {class: 'summary'},
+        el('h3', {}, 'Summary'),
+        el('div', {class: 'stats'},
+            stat(summary.looks, 'looks'),
+            stat(summary.garments, 'garments'),
+            stat(summary.fabricMeters + ' m', 'fabric'),
+            stat(summary.productionCost + ' $', 'cost'),
+            stat(summary.sewingHours + ' h', 'sewing time')
+        ),
+        el('div', {class: 'summary-tables'},
+            el('div', {}, el('h4', {}, 'Fabric to buy'), fabricTable),
+            el('div', {}, el('h4', {}, 'Per look'), looksTable)
+        )
+    );
 }
 
 // ---------- forms ----------
